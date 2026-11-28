@@ -1,0 +1,135 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return signedIn() && request.auth.uid == userId;
+    }
+
+    function auctionPath(auctionId) {
+      return /databases/$(database)/documents/auctions/$(auctionId);
+    }
+
+    match /users/{userId} {
+      allow read: if signedIn();
+
+      allow create: if isOwner(userId)
+        && request.resource.data.uid == userId
+        && request.resource.data.email is string
+        && request.resource.data.email == request.auth.token.email
+        && request.resource.data.fullName is string
+        && request.resource.data.fullName.size() > 1
+        && request.resource.data.fullName.size() < 80
+        && request.resource.data.bidAuctionIds is list;
+
+      allow update: if isOwner(userId)
+        && request.resource.data.uid == resource.data.uid
+        && request.resource.data.email == resource.data.email
+        && request.resource.data.createdAt == resource.data.createdAt
+        && request.resource.data.diff(resource.data).affectedKeys()
+            .hasOnly(['fullName', 'profileImageURL', 'updatedAt', 'bidAuctionIds']);
+
+      allow delete: if false;
+    }
+
+    match /auctions/{auctionId} {
+      allow read: if signedIn();
+
+      allow create: if signedIn()
+        && request.resource.data.sellerId == request.auth.uid
+        && request.resource.data.auctionId == auctionId
+        && request.resource.data.title is string
+        && request.resource.data.title.size() > 2
+        && request.resource.data.title.size() < 81
+        && request.resource.data.description is string
+        && request.resource.data.category is string
+        && request.resource.data.startingPrice is number
+        && request.resource.data.startingPrice > 0
+        && request.resource.data.currentPrice == request.resource.data.startingPrice
+        && request.resource.data.minimumIncrement is number
+        && request.resource.data.minimumIncrement > 0
+        && request.resource.data.currency is string
+        && request.resource.data.imageURLs is list
+        && request.resource.data.currentBidderId == null
+        && request.resource.data.status == 'active'
+        && request.resource.data.bidCount == 0
+        && request.resource.data.endAt > request.time;
+
+      allow update: if signedIn() && (
+        isOwnerEdit()
+        || isBidUpdate()
+        || isExpiryUpdate()
+      );
+
+      allow delete: if signedIn() && resource.data.sellerId == request.auth.uid;
+
+      match /bids/{bidId} {
+        allow read: if signedIn();
+
+        allow create: if signedIn()
+          && request.resource.data.bidderId == request.auth.uid
+          && request.resource.data.auctionId == auctionId
+          && request.resource.data.bidId == bidId
+          && request.resource.data.amount is number
+          && request.resource.data.amount > 0
+          && request.resource.data.bidderName is string
+          && request.auth.uid != get(auctionPath(auctionId)).data.sellerId
+          && request.time < get(auctionPath(auctionId)).data.endAt
+          && get(auctionPath(auctionId)).data.status == 'active'
+          && request.resource.data.amount == getAfter(auctionPath(auctionId)).data.currentPrice
+          && getAfter(auctionPath(auctionId)).data.currentBidderId == request.auth.uid;
+
+        allow update: if false;
+
+        allow delete: if signedIn()
+          && get(auctionPath(auctionId)).data.sellerId == request.auth.uid;
+      }
+    }
+
+    function isOwnerEdit() {
+      return resource.data.sellerId == request.auth.uid
+        && request.resource.data.sellerId == resource.data.sellerId
+        && request.resource.data.currentPrice == resource.data.currentPrice
+        && request.resource.data.currentBidderId == resource.data.currentBidderId
+        && request.resource.data.startingPrice == resource.data.startingPrice
+        && request.resource.data.createdAt == resource.data.createdAt
+        && request.resource.data.bidCount == resource.data.bidCount
+        && request.resource.data.diff(resource.data).affectedKeys()
+            .hasOnly(['title', 'description', 'category', 'minimumIncrement', 'endAt', 'imageURLs', 'status', 'updatedAt', 'sellerName']);
+    }
+
+    function isBidUpdate() {
+      return request.resource.data.sellerId == resource.data.sellerId
+        && request.resource.data.diff(resource.data).affectedKeys()
+            .hasOnly(['currentPrice', 'currentBidderId', 'updatedAt', 'bidCount'])
+        && request.resource.data.currentBidderId == request.auth.uid
+        && request.auth.uid != resource.data.sellerId
+        && resource.data.status == 'active'
+        && request.resource.data.status == 'active'
+        && request.time < resource.data.endAt
+        && request.resource.data.currentPrice is number
+        && (
+          (resource.data.currentBidderId == null
+            && request.resource.data.currentPrice >= resource.data.startingPrice)
+          ||
+          (resource.data.currentBidderId != null
+            && request.resource.data.currentPrice > resource.data.currentPrice
+            && request.resource.data.currentPrice >= resource.data.currentPrice + resource.data.minimumIncrement)
+        );
+    }
+
+    function isExpiryUpdate() {
+      return request.time > resource.data.endAt
+        && resource.data.status == 'active'
+        && request.resource.data.status == 'ended'
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status', 'updatedAt']);
+    }
+
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

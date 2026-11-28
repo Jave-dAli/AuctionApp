@@ -1,0 +1,1005 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 56;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		04B4934230BB481800ACF0DB /* AuctionAppApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 04B4934130BB481800ACF0DB /* AuctionAppApp.swift */; };
+		04B4934430BB481800ACF0DB /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 04B4934330BB481800ACF0DB /* ContentView.swift */; };
+		04B4934630BB481A00ACF0DB /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 04B4934530BB481A00ACF0DB /* Assets.xcassets */; };
+		04B4934930BB481A00ACF0DB /* Preview Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 04B4934830BB481A00ACF0DB /* Preview Assets.xcassets */; };
+		04B4935330BB481B00ACF0DB /* AuctionAppTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 04B4935230BB481B00ACF0DB /* AuctionAppTests.swift */; };
+		04B4935D30BB481B00ACF0DB /* AuctionAppUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 04B4935C30BB481B00ACF0DB /* AuctionAppUITests.swift */; };
+		04B4935F30BB481B00ACF0DB /* AuctionAppUITestsLaunchTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 04B4935E30BB481B00ACF0DB /* AuctionAppUITestsLaunchTests.swift */; };
+		0823DE9B11346D5901792512 /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 427B07B5C20705548E60A56E /* AppDelegate.swift */; };
+		08CE11C9A626AEEC18E2BB15 /* AppEnvironment.swift in Sources */ = {isa = PBXBuildFile; fileRef = C1FC58A3C4F33CAEB984BDF8 /* AppEnvironment.swift */; };
+		E68EA62590E1F4F73B224C56 /* GoogleService-Info.plist in Resources */ = {isa = PBXBuildFile; fileRef = 8F85EF1E80EF95777A36761B /* GoogleService-Info.plist */; };
+		CDD9AB95508EEF014FE77EAB /* Auction.swift in Sources */ = {isa = PBXBuildFile; fileRef = B48234CC1004862502F86F57 /* Auction.swift */; };
+		323537A2D54A5AFA1213D8F8 /* AuctionCategory.swift in Sources */ = {isa = PBXBuildFile; fileRef = 52AD04951E901BF9D6185609 /* AuctionCategory.swift */; };
+		A69A3B749B9E70ACC53C7336 /* Bid.swift in Sources */ = {isa = PBXBuildFile; fileRef = E466CDB0A09A836C1EDEC422 /* Bid.swift */; };
+		ACE4C97AD65581567051433A /* Product.swift in Sources */ = {isa = PBXBuildFile; fileRef = D914ABD9B1AE00FBEB05259D /* Product.swift */; };
+		BEDF811F2CA4B9F43FA1E110 /* UserProfile.swift in Sources */ = {isa = PBXBuildFile; fileRef = C7E786FEC1ABC59943DAE7E8 /* UserProfile.swift */; };
+		932C4C84D10FB45C97727A17 /* CameraPicker.swift in Sources */ = {isa = PBXBuildFile; fileRef = D48E444F493B9AE29087479C /* CameraPicker.swift */; };
+		0C64115D8E203EFD5974D12C /* AuthenticationService.swift in Sources */ = {isa = PBXBuildFile; fileRef = F5CDBBB001C387F3B56DCBF4 /* AuthenticationService.swift */; };
+		5BBC22278C24EE6D04052D2B /* FirebaseBootstrap.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7A5DC1E4E0C163C00E9E071E /* FirebaseBootstrap.swift */; };
+		BAFD46E62DD45D4F6BD913C7 /* FirestoreAuctionService.swift in Sources */ = {isa = PBXBuildFile; fileRef = CBF8C6C3847C5503D89E1DBB /* FirestoreAuctionService.swift */; };
+		2EA17CC4BC2FDC9BC55BFEBD /* FirestoreUserService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 69F93BE4AA545D31F228190A /* FirestoreUserService.swift */; };
+		28D96E60DAEA2B7E19FA09B5 /* APIClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = 95450FE9CEE2641E7C617572 /* APIClient.swift */; };
+		6B4552B407AD47374662A445 /* ProductAPIService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 628F22579B4CB16E6EF0CD98 /* ProductAPIService.swift */; };
+		4EEB09224058622E077833E2 /* CloudinaryImageStorageService.swift in Sources */ = {isa = PBXBuildFile; fileRef = B6BBF45147A02B3AE9F1627E /* CloudinaryImageStorageService.swift */; };
+		E9FADB478CCB967347950AD8 /* FirebaseImageStorageService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 99F74126CA9C45390863CEF5 /* FirebaseImageStorageService.swift */; };
+		EEA7D5FD37B9B25A7637BB77 /* ImageStorageService.swift in Sources */ = {isa = PBXBuildFile; fileRef = E8E284726675B8E5B1B8B9F4 /* ImageStorageService.swift */; };
+		F3C29829BE03C87BDC7955B4 /* LocalImageStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = A8BBB0CB43A815EA7F2A28B8 /* LocalImageStore.swift */; };
+		E2A9BF2D0FBBEE5CBFE561E6 /* AppError.swift in Sources */ = {isa = PBXBuildFile; fileRef = 39F11CEC006ADB9576833D86 /* AppError.swift */; };
+		467BFA4190398B925755EF0D /* AppTheme.swift in Sources */ = {isa = PBXBuildFile; fileRef = 15F1FC959C2B138FCB4DFD1D /* AppTheme.swift */; };
+		320A2F09FFEF36D74834CCA1 /* Constants.swift in Sources */ = {isa = PBXBuildFile; fileRef = 95D9BEB82660F3E7DB56D96C /* Constants.swift */; };
+		2E47C15E2498FAF13549BE25 /* DateFormatterUtility.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8CD4255AC5F2117FF6D983EF /* DateFormatterUtility.swift */; };
+		B67CA294FC34F5F8DA1B6F58 /* Validators.swift in Sources */ = {isa = PBXBuildFile; fileRef = 35919855BEDE81437914B46C /* Validators.swift */; };
+		68105367FB510EFDC383B4DF /* AuctionDetailViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B39E12344204FC1C386DC17 /* AuctionDetailViewModel.swift */; };
+		FEF1B5DF3F02DEA70149DF26 /* AuthenticationViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 57AFE6A3B1644DC83DEF66BB /* AuthenticationViewModel.swift */; };
+		028982EFBF3CE5E076838648 /* CreateAuctionViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 61A4C0641660CCF149017546 /* CreateAuctionViewModel.swift */; };
+		DAE5A461B63121BF305DE715 /* ExploreViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = A65E02B8C8B365D030129E1B /* ExploreViewModel.swift */; };
+		7F09A23D3F2385E28C215523 /* HomeViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = FCB1E90956297F6689F4C815 /* HomeViewModel.swift */; };
+		CD25B93884EE63EA1BBC7BB9 /* MyAuctionsViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = A4939C37926783210EC3B1D7 /* MyAuctionsViewModel.swift */; };
+		991422122128989E024A3275 /* ProfileViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = A421637C8B93D1F1044541FD /* ProfileViewModel.swift */; };
+		094AFA1D438BC5A4DA6831B3 /* AuctionDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AD13EDF195DA5C494044BD57 /* AuctionDetailView.swift */; };
+		10741B73361416B8A7585FC1 /* AuthenticationFlowView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DD48F7A1762509DCB2F5A4E6 /* AuthenticationFlowView.swift */; };
+		05148F8F323C93DBD29B142D /* AuctionCardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A8D926C94485442FAC0914E4 /* AuctionCardView.swift */; };
+		E7D3F3F20DE5DD72A75F8758 /* LoadingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 72FE6A7D8E066BCC3F443ED7 /* LoadingView.swift */; };
+		F57A2AFDD58BF74870856306 /* PhotoCaptureMenu.swift in Sources */ = {isa = PBXBuildFile; fileRef = C19992391FD70E43A9FDE558 /* PhotoCaptureMenu.swift */; };
+		B67FFCEBB3BAD810823B0A73 /* PrimaryButton.swift in Sources */ = {isa = PBXBuildFile; fileRef = E1EEDDB0CEB3950F5F00FA92 /* PrimaryButton.swift */; };
+		FAD133436FFFCEFD3865C1C0 /* SearchBarView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E64EC41A855BCA76F72E8B37 /* SearchBarView.swift */; };
+		1752B1C49F869986342667BA /* CreateAuctionView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 943140F15BB1D640DDF32211 /* CreateAuctionView.swift */; };
+		1B86D7554682C35FC5F7AD77 /* ExploreView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3448850C5E04584165DB75D1 /* ExploreView.swift */; };
+		42E60FE57987B6A62FDC21AD /* HomeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = CF28E91F0E6BCE3811DB0856 /* HomeView.swift */; };
+		18489F78D99F3A944FBD89A6 /* MainTabView.swift in Sources */ = {isa = PBXBuildFile; fileRef = ECFF6CAA0C84E3FB3CD56E4D /* MainTabView.swift */; };
+		952D20A5978F0461A916D068 /* MyAuctionsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 36903472AF6C84BC178ECE3C /* MyAuctionsView.swift */; };
+		2B45F5A49EE4D2CE3B43D3BF /* ProfileView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 33C17A09ADF39669F3E74E5F /* ProfileView.swift */; };
+		B3313E878F9DE6DE776EF4F5 /* AuctionFormTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = D995E712F3698D402DA90CEB /* AuctionFormTests.swift */; };
+		608C4606635380A6A38AA9B6 /* BiddingLogicTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1CBD9B093532035C6CB6454C /* BiddingLogicTests.swift */; };
+		5BB684A39720BFEE7941E1BE /* NetworkingTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = E651FD52A7AC01D4159C8379 /* NetworkingTests.swift */; };
+		BE25C56E86C9AD7B4C8660CC /* ValidationTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = F87F5871C36E25B2FD39EC0C /* ValidationTests.swift */; };
+		1C90CE59F0C8DECB1A368978 /* FirebaseCore in Frameworks */ = {isa = PBXBuildFile; productRef = BC5CD64CDF396693D023F12F /* FirebaseCore */; };
+		E398F894667E8E0E4194038A /* FirebaseAuth in Frameworks */ = {isa = PBXBuildFile; productRef = F528384B253DEA3D4C514F09 /* FirebaseAuth */; };
+		A3D58F0FB07E65F0A35C5DC9 /* FirebaseFirestore in Frameworks */ = {isa = PBXBuildFile; productRef = D7C3F9F6FDF821B81472A16B /* FirebaseFirestore */; };
+		FBCF8C97EA54F836874D8BD7 /* FirebaseStorage in Frameworks */ = {isa = PBXBuildFile; productRef = A54173C5DB9748BD5F954B80 /* FirebaseStorage */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		04B4934F30BB481B00ACF0DB /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 04B4933630BB481700ACF0DB /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 04B4933D30BB481800ACF0DB;
+			remoteInfo = AuctionApp;
+		};
+		04B4935930BB481B00ACF0DB /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 04B4933630BB481700ACF0DB /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 04B4933D30BB481800ACF0DB;
+			remoteInfo = AuctionApp;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		04B4933E30BB481800ACF0DB /* AuctionApp.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = AuctionApp.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		04B4934130BB481800ACF0DB /* AuctionAppApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AuctionAppApp.swift; sourceTree = "<group>"; };
+		04B4934330BB481800ACF0DB /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
+		04B4934530BB481A00ACF0DB /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		04B4934830BB481A00ACF0DB /* Preview Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = "Preview Assets.xcassets"; sourceTree = "<group>"; };
+		04B4934E30BB481B00ACF0DB /* AuctionAppTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = AuctionAppTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		04B4935230BB481B00ACF0DB /* AuctionAppTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AuctionAppTests.swift; sourceTree = "<group>"; };
+		04B4935830BB481B00ACF0DB /* AuctionAppUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = AuctionAppUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		04B4935C30BB481B00ACF0DB /* AuctionAppUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AuctionAppUITests.swift; sourceTree = "<group>"; };
+		04B4935E30BB481B00ACF0DB /* AuctionAppUITestsLaunchTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AuctionAppUITestsLaunchTests.swift; sourceTree = "<group>"; };
+		427B07B5C20705548E60A56E /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
+		C1FC58A3C4F33CAEB984BDF8 /* AppEnvironment.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppEnvironment.swift; sourceTree = "<group>"; };
+		8F85EF1E80EF95777A36761B /* GoogleService-Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = GoogleService-Info.plist; sourceTree = "<group>"; };
+		B48234CC1004862502F86F57 /* Auction.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Auction.swift; sourceTree = "<group>"; };
+		52AD04951E901BF9D6185609 /* AuctionCategory.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AuctionCategory.swift; sourceTree = "<group>"; };
+		E466CDB0A09A836C1EDEC422 /* Bid.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Bid.swift; sourceTree = "<group>"; };
+		D914ABD9B1AE00FBEB05259D /* Product.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Product.swift; sourceTree = "<group>"; };
+		C7E786FEC1ABC59943DAE7E8 /* UserProfile.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UserProfile.swift; sourceTree = "<group>"; };
+		D48E444F493B9AE29087479C /* CameraPicker.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CameraPicker.swift; sourceTree = "<group>"; };
+		F5CDBBB001C387F3B56DCBF4 /* AuthenticationService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AuthenticationService.swift; sourceTree = "<group>"; };
+		7A5DC1E4E0C163C00E9E071E /* FirebaseBootstrap.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FirebaseBootstrap.swift; sourceTree = "<group>"; };
+		CBF8C6C3847C5503D89E1DBB /* FirestoreAuctionService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FirestoreAuctionService.swift; sourceTree = "<group>"; };
+		69F93BE4AA545D31F228190A /* FirestoreUserService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FirestoreUserService.swift; sourceTree = "<group>"; };
+		95450FE9CEE2641E7C617572 /* APIClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = APIClient.swift; sourceTree = "<group>"; };
+		628F22579B4CB16E6EF0CD98 /* ProductAPIService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProductAPIService.swift; sourceTree = "<group>"; };
+		B6BBF45147A02B3AE9F1627E /* CloudinaryImageStorageService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CloudinaryImageStorageService.swift; sourceTree = "<group>"; };
+		99F74126CA9C45390863CEF5 /* FirebaseImageStorageService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FirebaseImageStorageService.swift; sourceTree = "<group>"; };
+		E8E284726675B8E5B1B8B9F4 /* ImageStorageService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ImageStorageService.swift; sourceTree = "<group>"; };
+		A8BBB0CB43A815EA7F2A28B8 /* LocalImageStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocalImageStore.swift; sourceTree = "<group>"; };
+		39F11CEC006ADB9576833D86 /* AppError.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppError.swift; sourceTree = "<group>"; };
+		15F1FC959C2B138FCB4DFD1D /* AppTheme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppTheme.swift; sourceTree = "<group>"; };
+		95D9BEB82660F3E7DB56D96C /* Constants.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Constants.swift; sourceTree = "<group>"; };
+		8CD4255AC5F2117FF6D983EF /* DateFormatterUtility.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DateFormatterUtility.swift; sourceTree = "<group>"; };
+		35919855BEDE81437914B46C /* Validators.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Validators.swift; sourceTree = "<group>"; };
+		1B39E12344204FC1C386DC17 /* AuctionDetailViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AuctionDetailViewModel.swift; sourceTree = "<group>"; };
+		57AFE6A3B1644DC83DEF66BB /* AuthenticationViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AuthenticationViewModel.swift; sourceTree = "<group>"; };
+		61A4C0641660CCF149017546 /* CreateAuctionViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CreateAuctionViewModel.swift; sourceTree = "<group>"; };
+		A65E02B8C8B365D030129E1B /* ExploreViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ExploreViewModel.swift; sourceTree = "<group>"; };
+		FCB1E90956297F6689F4C815 /* HomeViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeViewModel.swift; sourceTree = "<group>"; };
+		A4939C37926783210EC3B1D7 /* MyAuctionsViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MyAuctionsViewModel.swift; sourceTree = "<group>"; };
+		A421637C8B93D1F1044541FD /* ProfileViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProfileViewModel.swift; sourceTree = "<group>"; };
+		AD13EDF195DA5C494044BD57 /* AuctionDetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AuctionDetailView.swift; sourceTree = "<group>"; };
+		DD48F7A1762509DCB2F5A4E6 /* AuthenticationFlowView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AuthenticationFlowView.swift; sourceTree = "<group>"; };
+		A8D926C94485442FAC0914E4 /* AuctionCardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AuctionCardView.swift; sourceTree = "<group>"; };
+		72FE6A7D8E066BCC3F443ED7 /* LoadingView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LoadingView.swift; sourceTree = "<group>"; };
+		C19992391FD70E43A9FDE558 /* PhotoCaptureMenu.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhotoCaptureMenu.swift; sourceTree = "<group>"; };
+		E1EEDDB0CEB3950F5F00FA92 /* PrimaryButton.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PrimaryButton.swift; sourceTree = "<group>"; };
+		E64EC41A855BCA76F72E8B37 /* SearchBarView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SearchBarView.swift; sourceTree = "<group>"; };
+		943140F15BB1D640DDF32211 /* CreateAuctionView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CreateAuctionView.swift; sourceTree = "<group>"; };
+		3448850C5E04584165DB75D1 /* ExploreView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ExploreView.swift; sourceTree = "<group>"; };
+		CF28E91F0E6BCE3811DB0856 /* HomeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeView.swift; sourceTree = "<group>"; };
+		ECFF6CAA0C84E3FB3CD56E4D /* MainTabView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MainTabView.swift; sourceTree = "<group>"; };
+		36903472AF6C84BC178ECE3C /* MyAuctionsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MyAuctionsView.swift; sourceTree = "<group>"; };
+		33C17A09ADF39669F3E74E5F /* ProfileView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProfileView.swift; sourceTree = "<group>"; };
+		D995E712F3698D402DA90CEB /* AuctionFormTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AuctionFormTests.swift; sourceTree = "<group>"; };
+		1CBD9B093532035C6CB6454C /* BiddingLogicTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BiddingLogicTests.swift; sourceTree = "<group>"; };
+		E651FD52A7AC01D4159C8379 /* NetworkingTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NetworkingTests.swift; sourceTree = "<group>"; };
+		F87F5871C36E25B2FD39EC0C /* ValidationTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ValidationTests.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		04B4933B30BB481800ACF0DB /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				E398F894667E8E0E4194038A /* FirebaseAuth in Frameworks */,
+				A3D58F0FB07E65F0A35C5DC9 /* FirebaseFirestore in Frameworks */,
+				FBCF8C97EA54F836874D8BD7 /* FirebaseStorage in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		04B4934B30BB481B00ACF0DB /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		04B4935530BB481B00ACF0DB /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		04B4933530BB481700ACF0DB = {
+			isa = PBXGroup;
+			children = (
+				04B4934030BB481800ACF0DB /* AuctionApp */,
+				04B4935130BB481B00ACF0DB /* AuctionAppTests */,
+				04B4935B30BB481B00ACF0DB /* AuctionAppUITests */,
+				04B4933F30BB481800ACF0DB /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		04B4933F30BB481800ACF0DB /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				04B4933E30BB481800ACF0DB /* AuctionApp.app */,
+				04B4934E30BB481B00ACF0DB /* AuctionAppTests.xctest */,
+				04B4935830BB481B00ACF0DB /* AuctionAppUITests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		04B4934030BB481800ACF0DB /* AuctionApp */ = {
+			isa = PBXGroup;
+			children = (
+				D1D0524B025E57AFFF263442 /* App */,
+				8F85EF1E80EF95777A36761B /* GoogleService-Info.plist */,
+				A1C86A29E589D48EC70B6A32 /* Models */,
+				609874F33224C0C09F1FEE42 /* Services */,
+				9021D2FAC036FC5D483E9E11 /* Utilities */,
+				8C82CBDAB62AC804C92AACD0 /* ViewModels */,
+				38DF21AEF4612506D6BE5CBE /* Views */,
+				04B4934130BB481800ACF0DB /* AuctionAppApp.swift */,
+				04B4934330BB481800ACF0DB /* ContentView.swift */,
+				04B4934530BB481A00ACF0DB /* Assets.xcassets */,
+				04B4934730BB481A00ACF0DB /* Preview Content */,
+			);
+			path = AuctionApp;
+			sourceTree = "<group>";
+		};
+		04B4934730BB481A00ACF0DB /* Preview Content */ = {
+			isa = PBXGroup;
+			children = (
+				04B4934830BB481A00ACF0DB /* Preview Assets.xcassets */,
+			);
+			path = "Preview Content";
+			sourceTree = "<group>";
+		};
+		04B4935130BB481B00ACF0DB /* AuctionAppTests */ = {
+			isa = PBXGroup;
+			children = (
+				D995E712F3698D402DA90CEB /* AuctionFormTests.swift */,
+				1CBD9B093532035C6CB6454C /* BiddingLogicTests.swift */,
+				E651FD52A7AC01D4159C8379 /* NetworkingTests.swift */,
+				F87F5871C36E25B2FD39EC0C /* ValidationTests.swift */,
+				04B4935230BB481B00ACF0DB /* AuctionAppTests.swift */,
+			);
+			path = AuctionAppTests;
+			sourceTree = "<group>";
+		};
+		04B4935B30BB481B00ACF0DB /* AuctionAppUITests */ = {
+			isa = PBXGroup;
+			children = (
+				04B4935C30BB481B00ACF0DB /* AuctionAppUITests.swift */,
+				04B4935E30BB481B00ACF0DB /* AuctionAppUITestsLaunchTests.swift */,
+			);
+			path = AuctionAppUITests;
+			sourceTree = "<group>";
+		};
+		D1D0524B025E57AFFF263442 /* App */ = {
+			isa = PBXGroup;
+			children = (
+				427B07B5C20705548E60A56E /* AppDelegate.swift */,
+				C1FC58A3C4F33CAEB984BDF8 /* AppEnvironment.swift */,
+			);
+			path = App;
+			sourceTree = "<group>";
+		};
+
+		A1C86A29E589D48EC70B6A32 /* Models */ = {
+			isa = PBXGroup;
+			children = (
+				B48234CC1004862502F86F57 /* Auction.swift */,
+				52AD04951E901BF9D6185609 /* AuctionCategory.swift */,
+				E466CDB0A09A836C1EDEC422 /* Bid.swift */,
+				D914ABD9B1AE00FBEB05259D /* Product.swift */,
+				C7E786FEC1ABC59943DAE7E8 /* UserProfile.swift */,
+			);
+			path = Models;
+			sourceTree = "<group>";
+		};
+
+		609874F33224C0C09F1FEE42 /* Services */ = {
+			isa = PBXGroup;
+			children = (
+				BA9EAB4E8F18FA5C4240B370 /* Camera */,
+				0C2B15ACA8EFAAAAABCAD40B /* Firebase */,
+				381AAFF40E4FD9FEFF7E6364 /* Networking */,
+				AF22E55B0FD4B8691054A39C /* Storage */,
+			);
+			path = Services;
+			sourceTree = "<group>";
+		};
+
+		BA9EAB4E8F18FA5C4240B370 /* Camera */ = {
+			isa = PBXGroup;
+			children = (
+				D48E444F493B9AE29087479C /* CameraPicker.swift */,
+			);
+			path = Camera;
+			sourceTree = "<group>";
+		};
+
+		0C2B15ACA8EFAAAAABCAD40B /* Firebase */ = {
+			isa = PBXGroup;
+			children = (
+				F5CDBBB001C387F3B56DCBF4 /* AuthenticationService.swift */,
+				7A5DC1E4E0C163C00E9E071E /* FirebaseBootstrap.swift */,
+				CBF8C6C3847C5503D89E1DBB /* FirestoreAuctionService.swift */,
+				69F93BE4AA545D31F228190A /* FirestoreUserService.swift */,
+			);
+			path = Firebase;
+			sourceTree = "<group>";
+		};
+
+		381AAFF40E4FD9FEFF7E6364 /* Networking */ = {
+			isa = PBXGroup;
+			children = (
+				95450FE9CEE2641E7C617572 /* APIClient.swift */,
+				628F22579B4CB16E6EF0CD98 /* ProductAPIService.swift */,
+			);
+			path = Networking;
+			sourceTree = "<group>";
+		};
+
+		AF22E55B0FD4B8691054A39C /* Storage */ = {
+			isa = PBXGroup;
+			children = (
+				B6BBF45147A02B3AE9F1627E /* CloudinaryImageStorageService.swift */,
+				99F74126CA9C45390863CEF5 /* FirebaseImageStorageService.swift */,
+				E8E284726675B8E5B1B8B9F4 /* ImageStorageService.swift */,
+				A8BBB0CB43A815EA7F2A28B8 /* LocalImageStore.swift */,
+			);
+			path = Storage;
+			sourceTree = "<group>";
+		};
+
+		9021D2FAC036FC5D483E9E11 /* Utilities */ = {
+			isa = PBXGroup;
+			children = (
+				39F11CEC006ADB9576833D86 /* AppError.swift */,
+				15F1FC959C2B138FCB4DFD1D /* AppTheme.swift */,
+				95D9BEB82660F3E7DB56D96C /* Constants.swift */,
+				8CD4255AC5F2117FF6D983EF /* DateFormatterUtility.swift */,
+				35919855BEDE81437914B46C /* Validators.swift */,
+			);
+			path = Utilities;
+			sourceTree = "<group>";
+		};
+
+		8C82CBDAB62AC804C92AACD0 /* ViewModels */ = {
+			isa = PBXGroup;
+			children = (
+				1B39E12344204FC1C386DC17 /* AuctionDetailViewModel.swift */,
+				57AFE6A3B1644DC83DEF66BB /* AuthenticationViewModel.swift */,
+				61A4C0641660CCF149017546 /* CreateAuctionViewModel.swift */,
+				A65E02B8C8B365D030129E1B /* ExploreViewModel.swift */,
+				FCB1E90956297F6689F4C815 /* HomeViewModel.swift */,
+				A4939C37926783210EC3B1D7 /* MyAuctionsViewModel.swift */,
+				A421637C8B93D1F1044541FD /* ProfileViewModel.swift */,
+			);
+			path = ViewModels;
+			sourceTree = "<group>";
+		};
+
+		38DF21AEF4612506D6BE5CBE /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				1161767CEBA3613B62E6F827 /* AuctionDetails */,
+				0156D585440A1157FF5CD468 /* Authentication */,
+				950A2D373B2809B658DC7F2E /* Components */,
+				6C35C8839C7916E60E10EE2B /* CreateAuction */,
+				7D9D9E960972DC3D60A0B186 /* Explore */,
+				F8B2B8769456F41ED54C8DA0 /* Home */,
+				068FDB72EB3EC6DAFB4E0B0B /* MyAuctions */,
+				2FAEDE3E851F017B809CB742 /* Profile */,
+			);
+			path = Views;
+			sourceTree = "<group>";
+		};
+
+		1161767CEBA3613B62E6F827 /* AuctionDetails */ = {
+			isa = PBXGroup;
+			children = (
+				AD13EDF195DA5C494044BD57 /* AuctionDetailView.swift */,
+			);
+			path = AuctionDetails;
+			sourceTree = "<group>";
+		};
+
+		0156D585440A1157FF5CD468 /* Authentication */ = {
+			isa = PBXGroup;
+			children = (
+				DD48F7A1762509DCB2F5A4E6 /* AuthenticationFlowView.swift */,
+			);
+			path = Authentication;
+			sourceTree = "<group>";
+		};
+
+		950A2D373B2809B658DC7F2E /* Components */ = {
+			isa = PBXGroup;
+			children = (
+				A8D926C94485442FAC0914E4 /* AuctionCardView.swift */,
+				72FE6A7D8E066BCC3F443ED7 /* LoadingView.swift */,
+				C19992391FD70E43A9FDE558 /* PhotoCaptureMenu.swift */,
+				E1EEDDB0CEB3950F5F00FA92 /* PrimaryButton.swift */,
+				E64EC41A855BCA76F72E8B37 /* SearchBarView.swift */,
+			);
+			path = Components;
+			sourceTree = "<group>";
+		};
+
+		6C35C8839C7916E60E10EE2B /* CreateAuction */ = {
+			isa = PBXGroup;
+			children = (
+				943140F15BB1D640DDF32211 /* CreateAuctionView.swift */,
+			);
+			path = CreateAuction;
+			sourceTree = "<group>";
+		};
+
+		7D9D9E960972DC3D60A0B186 /* Explore */ = {
+			isa = PBXGroup;
+			children = (
+				3448850C5E04584165DB75D1 /* ExploreView.swift */,
+			);
+			path = Explore;
+			sourceTree = "<group>";
+		};
+
+		F8B2B8769456F41ED54C8DA0 /* Home */ = {
+			isa = PBXGroup;
+			children = (
+				CF28E91F0E6BCE3811DB0856 /* HomeView.swift */,
+				ECFF6CAA0C84E3FB3CD56E4D /* MainTabView.swift */,
+			);
+			path = Home;
+			sourceTree = "<group>";
+		};
+
+		068FDB72EB3EC6DAFB4E0B0B /* MyAuctions */ = {
+			isa = PBXGroup;
+			children = (
+				36903472AF6C84BC178ECE3C /* MyAuctionsView.swift */,
+			);
+			path = MyAuctions;
+			sourceTree = "<group>";
+		};
+
+		2FAEDE3E851F017B809CB742 /* Profile */ = {
+			isa = PBXGroup;
+			children = (
+				33C17A09ADF39669F3E74E5F /* ProfileView.swift */,
+			);
+			path = Profile;
+			sourceTree = "<group>";
+		};
+
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		04B4933D30BB481800ACF0DB /* AuctionApp */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 04B4936230BB481B00ACF0DB /* Build configuration list for PBXNativeTarget "AuctionApp" */;
+			buildPhases = (
+				04B4933A30BB481800ACF0DB /* Sources */,
+				04B4933B30BB481800ACF0DB /* Frameworks */,
+				04B4933C30BB481800ACF0DB /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = AuctionApp;
+			packageProductDependencies = (
+				F528384B253DEA3D4C514F09 /* FirebaseAuth */,
+				D7C3F9F6FDF821B81472A16B /* FirebaseFirestore */,
+				A54173C5DB9748BD5F954B80 /* FirebaseStorage */,
+			);
+			productName = AuctionApp;
+			productReference = 04B4933E30BB481800ACF0DB /* AuctionApp.app */;
+			productType = "com.apple.product-type.application";
+		};
+		04B4934D30BB481B00ACF0DB /* AuctionAppTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 04B4936530BB481B00ACF0DB /* Build configuration list for PBXNativeTarget "AuctionAppTests" */;
+			buildPhases = (
+				04B4934A30BB481B00ACF0DB /* Sources */,
+				04B4934B30BB481B00ACF0DB /* Frameworks */,
+				04B4934C30BB481B00ACF0DB /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				04B4935030BB481B00ACF0DB /* PBXTargetDependency */,
+			);
+			name = AuctionAppTests;
+			productName = AuctionAppTests;
+			productReference = 04B4934E30BB481B00ACF0DB /* AuctionAppTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+		04B4935730BB481B00ACF0DB /* AuctionAppUITests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 04B4936830BB481B00ACF0DB /* Build configuration list for PBXNativeTarget "AuctionAppUITests" */;
+			buildPhases = (
+				04B4935430BB481B00ACF0DB /* Sources */,
+				04B4935530BB481B00ACF0DB /* Frameworks */,
+				04B4935630BB481B00ACF0DB /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				04B4935A30BB481B00ACF0DB /* PBXTargetDependency */,
+			);
+			name = AuctionAppUITests;
+			productName = AuctionAppUITests;
+			productReference = 04B4935830BB481B00ACF0DB /* AuctionAppUITests.xctest */;
+			productType = "com.apple.product-type.bundle.ui-testing";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		04B4933630BB481700ACF0DB /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 1520;
+				LastUpgradeCheck = 1520;
+				TargetAttributes = {
+					04B4933D30BB481800ACF0DB = {
+						CreatedOnToolsVersion = 15.2;
+					};
+					04B4934D30BB481B00ACF0DB = {
+						CreatedOnToolsVersion = 15.2;
+						TestTargetID = 04B4933D30BB481800ACF0DB;
+					};
+					04B4935730BB481B00ACF0DB = {
+						CreatedOnToolsVersion = 15.2;
+						TestTargetID = 04B4933D30BB481800ACF0DB;
+					};
+				};
+			};
+			buildConfigurationList = 04B4933930BB481700ACF0DB /* Build configuration list for PBXProject "AuctionApp" */;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = 04B4933530BB481700ACF0DB;
+			packageReferences = (
+				4E41220BF1F32730C46284CD /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */,
+			);
+			productRefGroup = 04B4933F30BB481800ACF0DB /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				04B4933D30BB481800ACF0DB /* AuctionApp */,
+				04B4934D30BB481B00ACF0DB /* AuctionAppTests */,
+				04B4935730BB481B00ACF0DB /* AuctionAppUITests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		04B4933C30BB481800ACF0DB /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				E68EA62590E1F4F73B224C56 /* GoogleService-Info.plist in Resources */,
+				04B4934930BB481A00ACF0DB /* Preview Assets.xcassets in Resources */,
+				04B4934630BB481A00ACF0DB /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		04B4934C30BB481B00ACF0DB /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		04B4935630BB481B00ACF0DB /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		04B4933A30BB481800ACF0DB /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				0823DE9B11346D5901792512 /* AppDelegate.swift in Sources */,
+				08CE11C9A626AEEC18E2BB15 /* AppEnvironment.swift in Sources */,
+				CDD9AB95508EEF014FE77EAB /* Auction.swift in Sources */,
+				323537A2D54A5AFA1213D8F8 /* AuctionCategory.swift in Sources */,
+				A69A3B749B9E70ACC53C7336 /* Bid.swift in Sources */,
+				ACE4C97AD65581567051433A /* Product.swift in Sources */,
+				BEDF811F2CA4B9F43FA1E110 /* UserProfile.swift in Sources */,
+				932C4C84D10FB45C97727A17 /* CameraPicker.swift in Sources */,
+				0C64115D8E203EFD5974D12C /* AuthenticationService.swift in Sources */,
+				5BBC22278C24EE6D04052D2B /* FirebaseBootstrap.swift in Sources */,
+				BAFD46E62DD45D4F6BD913C7 /* FirestoreAuctionService.swift in Sources */,
+				2EA17CC4BC2FDC9BC55BFEBD /* FirestoreUserService.swift in Sources */,
+				28D96E60DAEA2B7E19FA09B5 /* APIClient.swift in Sources */,
+				6B4552B407AD47374662A445 /* ProductAPIService.swift in Sources */,
+				4EEB09224058622E077833E2 /* CloudinaryImageStorageService.swift in Sources */,
+				E9FADB478CCB967347950AD8 /* FirebaseImageStorageService.swift in Sources */,
+				EEA7D5FD37B9B25A7637BB77 /* ImageStorageService.swift in Sources */,
+				F3C29829BE03C87BDC7955B4 /* LocalImageStore.swift in Sources */,
+				E2A9BF2D0FBBEE5CBFE561E6 /* AppError.swift in Sources */,
+				467BFA4190398B925755EF0D /* AppTheme.swift in Sources */,
+				320A2F09FFEF36D74834CCA1 /* Constants.swift in Sources */,
+				2E47C15E2498FAF13549BE25 /* DateFormatterUtility.swift in Sources */,
+				B67CA294FC34F5F8DA1B6F58 /* Validators.swift in Sources */,
+				68105367FB510EFDC383B4DF /* AuctionDetailViewModel.swift in Sources */,
+				FEF1B5DF3F02DEA70149DF26 /* AuthenticationViewModel.swift in Sources */,
+				028982EFBF3CE5E076838648 /* CreateAuctionViewModel.swift in Sources */,
+				DAE5A461B63121BF305DE715 /* ExploreViewModel.swift in Sources */,
+				7F09A23D3F2385E28C215523 /* HomeViewModel.swift in Sources */,
+				CD25B93884EE63EA1BBC7BB9 /* MyAuctionsViewModel.swift in Sources */,
+				991422122128989E024A3275 /* ProfileViewModel.swift in Sources */,
+				094AFA1D438BC5A4DA6831B3 /* AuctionDetailView.swift in Sources */,
+				10741B73361416B8A7585FC1 /* AuthenticationFlowView.swift in Sources */,
+				05148F8F323C93DBD29B142D /* AuctionCardView.swift in Sources */,
+				E7D3F3F20DE5DD72A75F8758 /* LoadingView.swift in Sources */,
+				F57A2AFDD58BF74870856306 /* PhotoCaptureMenu.swift in Sources */,
+				B67FFCEBB3BAD810823B0A73 /* PrimaryButton.swift in Sources */,
+				FAD133436FFFCEFD3865C1C0 /* SearchBarView.swift in Sources */,
+				1752B1C49F869986342667BA /* CreateAuctionView.swift in Sources */,
+				1B86D7554682C35FC5F7AD77 /* ExploreView.swift in Sources */,
+				42E60FE57987B6A62FDC21AD /* HomeView.swift in Sources */,
+				18489F78D99F3A944FBD89A6 /* MainTabView.swift in Sources */,
+				952D20A5978F0461A916D068 /* MyAuctionsView.swift in Sources */,
+				2B45F5A49EE4D2CE3B43D3BF /* ProfileView.swift in Sources */,
+				04B4934430BB481800ACF0DB /* ContentView.swift in Sources */,
+				04B4934230BB481800ACF0DB /* AuctionAppApp.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		04B4934A30BB481B00ACF0DB /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				B3313E878F9DE6DE776EF4F5 /* AuctionFormTests.swift in Sources */,
+				608C4606635380A6A38AA9B6 /* BiddingLogicTests.swift in Sources */,
+				5BB684A39720BFEE7941E1BE /* NetworkingTests.swift in Sources */,
+				BE25C56E86C9AD7B4C8660CC /* ValidationTests.swift in Sources */,
+				04B4935330BB481B00ACF0DB /* AuctionAppTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		04B4935430BB481B00ACF0DB /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				04B4935F30BB481B00ACF0DB /* AuctionAppUITestsLaunchTests.swift in Sources */,
+				04B4935D30BB481B00ACF0DB /* AuctionAppUITests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		04B4935030BB481B00ACF0DB /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 04B4933D30BB481800ACF0DB /* AuctionApp */;
+			targetProxy = 04B4934F30BB481B00ACF0DB /* PBXContainerItemProxy */;
+		};
+		04B4935A30BB481B00ACF0DB /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 04B4933D30BB481800ACF0DB /* AuctionApp */;
+			targetProxy = 04B4935930BB481B00ACF0DB /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		04B4936030BB481B00ACF0DB /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"DEBUG=1",
+					"$(inherited)",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+			};
+			name = Debug;
+		};
+		04B4936130BB481B00ACF0DB /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		04B4936330BB481B00ACF0DB /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_ASSET_PATHS = "\"AuctionApp/Preview Content\"";
+				DEVELOPMENT_TEAM = 2V44A6MAQP;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = AuctionApp;
+				INFOPLIST_KEY_CloudinaryCloudName = "";
+				INFOPLIST_KEY_CloudinaryUploadPreset = "";
+				INFOPLIST_KEY_ImageStorageProvider = auto;
+				INFOPLIST_KEY_NSCameraUsageDescription = "AuctionApp uses the camera so you can take a profile photo or a photo of an item you are auctioning.";
+				INFOPLIST_KEY_NSPhotoLibraryUsageDescription = "AuctionApp uses your photo library so you can choose a profile photo or an item photo.";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.example.Auction-App;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		04B4936430BB481B00ACF0DB /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_ASSET_PATHS = "\"AuctionApp/Preview Content\"";
+				DEVELOPMENT_TEAM = 2V44A6MAQP;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = AuctionApp;
+				INFOPLIST_KEY_CloudinaryCloudName = "";
+				INFOPLIST_KEY_CloudinaryUploadPreset = "";
+				INFOPLIST_KEY_ImageStorageProvider = auto;
+				INFOPLIST_KEY_NSCameraUsageDescription = "AuctionApp uses the camera so you can take a profile photo or a photo of an item you are auctioning.";
+				INFOPLIST_KEY_NSPhotoLibraryUsageDescription = "AuctionApp uses your photo library so you can choose a profile photo or an item photo.";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.example.Auction-App;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		04B4936630BB481B00ACF0DB /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES = YES;
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.example.AuctionAppTests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/AuctionApp.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/AuctionApp";
+			};
+			name = Debug;
+		};
+		04B4936730BB481B00ACF0DB /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES = YES;
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.example.AuctionAppTests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/AuctionApp.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/AuctionApp";
+			};
+			name = Release;
+		};
+		04B4936930BB481B00ACF0DB /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES = YES;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.example.AuctionAppUITests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = AuctionApp;
+			};
+			name = Debug;
+		};
+		04B4936A30BB481B00ACF0DB /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES = YES;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.example.AuctionAppUITests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = AuctionApp;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		04B4933930BB481700ACF0DB /* Build configuration list for PBXProject "AuctionApp" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				04B4936030BB481B00ACF0DB /* Debug */,
+				04B4936130BB481B00ACF0DB /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		04B4936230BB481B00ACF0DB /* Build configuration list for PBXNativeTarget "AuctionApp" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				04B4936330BB481B00ACF0DB /* Debug */,
+				04B4936430BB481B00ACF0DB /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		04B4936530BB481B00ACF0DB /* Build configuration list for PBXNativeTarget "AuctionAppTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				04B4936630BB481B00ACF0DB /* Debug */,
+				04B4936730BB481B00ACF0DB /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		04B4936830BB481B00ACF0DB /* Build configuration list for PBXNativeTarget "AuctionAppUITests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				04B4936930BB481B00ACF0DB /* Debug */,
+				04B4936A30BB481B00ACF0DB /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+/* Begin XCRemoteSwiftPackageReference section */
+		4E41220BF1F32730C46284CD /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/firebase/firebase-ios-sdk.git";
+			requirement = {
+				kind = exactVersion;
+				version = 10.29.0;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		BC5CD64CDF396693D023F12F /* FirebaseCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 4E41220BF1F32730C46284CD /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
+			productName = FirebaseCore;
+		};
+		F528384B253DEA3D4C514F09 /* FirebaseAuth */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 4E41220BF1F32730C46284CD /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
+			productName = FirebaseAuth;
+		};
+		D7C3F9F6FDF821B81472A16B /* FirebaseFirestore */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 4E41220BF1F32730C46284CD /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
+			productName = FirebaseFirestore;
+		};
+		A54173C5DB9748BD5F954B80 /* FirebaseStorage */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 4E41220BF1F32730C46284CD /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
+			productName = FirebaseStorage;
+		};
+/* End XCSwiftPackageProductDependency section */
+
+	};
+
+	rootObject = 04B4933630BB481700ACF0DB /* Project object */;
+}

@@ -1,0 +1,16 @@
+.DS_Store
+DerivedData/
+.spm/
+.build-home/
+build/
+*.xcuserstate
+xcuserdata/
+.swiftpm/
+.packages/
+*.moved-aside
+*.hmap
+*.ipa
+*.dSYM.zip
+*.dSYM
+timeline.xctimeline
+playground.xcworkspace
