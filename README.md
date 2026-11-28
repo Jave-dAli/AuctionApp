@@ -55,9 +55,24 @@ xcodebuild -project AuctionApp.xcodeproj -scheme AuctionApp \
 
 Or open `AuctionApp.xcodeproj` in Xcode 15.2 and run the AuctionApp scheme on iPhone 15.
 
-## Run on the iPhone 14
+## Run on a real iPhone or iPad
 
-This copy of Xcode cannot install the app on the connected phone. The phone reports iOS 26.6.1. Xcode 15.2 ships the iOS 17.2 device support files, and this Mac is on macOS 13.7.8, which cannot run the Xcode release that supports iOS 26. The app’s deployment target is still 16.0, so a newer Xcode on a newer Mac can install the same project onto that phone. Camera capture is implemented for that run. Until then, use the simulator photo library or “Use sample photo”.
+This is a native iOS app. It does not install on Android phones. Use an iPhone or iPad.
+
+The app requires **iOS 16.0 or later**. The Xcode on the Mac must also understand the iOS version that is actually installed on the phone. A newer phone with an older iOS can still work. A phone whose iOS is newer than that Xcode’s device support cannot.
+
+On the Mac used to build this project (macOS 13.7.8, Xcode 15.2), a real device works only when it is running **iOS 16.0 through iOS 17.2**. The connected iPhone 14 is a compatible model, but it reports iOS 26.6.1, so Xcode 15.2 refuses the install. Until you use a newer Mac, run the iPhone 15 simulator on iOS 17.2 and use the photo library or “Use sample photo” instead of the camera.
+
+To install on that iPhone 14, or on any iPhone or iPad running a current iOS 26 release:
+
+1. Use a Mac with **macOS Tahoe 26.6 or later** and **Xcode 27**. Xcode 27 supports physical devices on iOS 17 and later, which includes iOS 26.6.
+2. Clone this repository and open `AuctionApp.xcodeproj`.
+3. Select the **AuctionApp** scheme and the connected iPhone or iPad.
+4. In Signing & Capabilities, select your Apple Developer team. This project was signed with team `2V44A6MAQP`. The bundle id is `com.example.Auction-App`. If that id is already registered to another team, change the bundle id to one your team owns and use the matching `GoogleService-Info.plist` from Firebase.
+5. Unlock the phone, tap Trust This Computer, and turn on Developer Mode if iOS asks.
+6. Press Run.
+
+The app source does not need to change for a newer phone. Camera capture is used on a real device. The simulator has no camera.
 
 ## Tests
 
@@ -89,4 +104,4 @@ Quit Xcode first if that command sits at “Resolve Package Graph” with no fur
 - Auction expiry is enforced on the device and in the security rules. There is no scheduled Cloud Function.
 - Cloudinary deletes need an API secret, so the app does not implement silent Cloudinary deletion.
 - Firestore security rules in the repo do nothing until they are published.
-- Physical-device installation is blocked by the Xcode and iOS version gap above.
+- This Mac’s Xcode 15.2 cannot install onto a phone running iOS 26. Use the procedure in “Run on a real iPhone or iPad.” Android phones are not supported.
