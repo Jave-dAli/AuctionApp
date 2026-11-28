@@ -20,7 +20,29 @@ final class FirestoreUserService {
 
     func createProfile(_ profile: UserProfile) async throws {
         try requireConfigured()
-        try await database.collection("users").document(profile.id).setData(Self.creationData(profile))
+        let reference = database.collection("users").document(profile.id)
+        let snapshot = try await reference.getDocument()
+        if snapshot.exists {
+            try await keepRegistrationName(profile, existing: snapshot)
+            return
+        }
+        do {
+            try await reference.setData(Self.creationData(profile))
+        } catch {
+            let latest = try await reference.getDocument()
+            if latest.exists {
+                try await keepRegistrationName(profile, existing: latest)
+                return
+            }
+            throw error
+        }
+    }
+
+    private func keepRegistrationName(_ profile: UserProfile, existing: DocumentSnapshot) async throws {
+        let current = existing.data()?["fullName"] as? String ?? ""
+        guard current != profile.fullName else { return }
+        guard UserProfile.isGeneratedName(current) else { return }
+        try await updateProfile(userId: profile.id, fullName: profile.fullName, uploadedImageURL: nil)
     }
 
     func fetchProfile(userId: String) async throws -> UserProfile? {

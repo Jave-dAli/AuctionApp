@@ -80,9 +80,11 @@ final class AppEnvironment: ObservableObject {
             Task { @MainActor in
                 switch result {
                 case .success(let profile):
-                    self?.profile = profile
-                    self?.profileError = nil
-                    if profile == nil {
+                    if let profile {
+                        self?.profile = profile
+                        self?.profileError = nil
+                        await self?.replaceGeneratedNameIfNeeded(profile)
+                    } else {
                         await self?.repairMissingProfile(for: user)
                     }
                 case .failure(let error):
@@ -94,11 +96,11 @@ final class AppEnvironment: ObservableObject {
     }
 
     func repairMissingProfile(for user: AuthenticatedUser) async {
-        let name = user.displayName?.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard let name = registrationName() else { return }
         let profile = UserProfile(
             id: user.id,
-            fullName: (name?.isEmpty == false ? name : nil) ?? "Auction member",
-            email: user.email,
+            fullName: name,
+            email: authService.currentUser()?.email ?? user.email,
             profileImageURL: nil,
             createdAt: nil,
             updatedAt: nil,
@@ -109,6 +111,22 @@ final class AppEnvironment: ObservableObject {
         } catch {
             profileError = error.localizedDescription
         }
+    }
+
+    func replaceGeneratedNameIfNeeded(_ profile: UserProfile) async {
+        guard UserProfile.isGeneratedName(profile.fullName) else { return }
+        guard let name = registrationName() else { return }
+        do {
+            try await userService.updateProfile(userId: profile.id, fullName: name, uploadedImageURL: nil)
+        } catch {
+            profileError = error.localizedDescription
+        }
+    }
+
+    private func registrationName() -> String? {
+        let name = authService.currentUser()?.displayName?.trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
+        guard name.count > 1, !UserProfile.isGeneratedName(name) else { return nil }
+        return name
     }
 
     func signOut() {
