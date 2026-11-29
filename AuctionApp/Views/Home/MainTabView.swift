@@ -47,7 +47,7 @@ struct RootView: View {
             } else if !environment.firebaseConfigured {
                 DemoModeView()
             } else if environment.userID == nil {
-                AuthenticationFlowView(authService: environment.authService, userService: environment.userService)
+                AuthenticationFlowView(environment: environment)
             } else {
                 MainTabView()
             }

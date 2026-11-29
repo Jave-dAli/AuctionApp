@@ -71,7 +71,12 @@ final class AuthenticationService {
             let change = result.user.createProfileChangeRequest()
             change.displayName = fullName
             try await change.commitChanges()
-            return AuthenticatedUser(id: result.user.uid, email: result.user.email ?? email, displayName: fullName)
+            try await result.user.reload()
+            return AuthenticatedUser(
+                id: result.user.uid,
+                email: result.user.email ?? email,
+                displayName: result.user.displayName ?? fullName
+            )
         } catch {
             throw map(error)
         }

@@ -31,6 +31,10 @@ final class AppEnvironment: ObservableObject {
     @Published var sellPrefill: SellPrefill?
     @Published var profileError: String?
 
+    /// Set before Firebase Auth creates the account so the profile listener
+    /// never writes the placeholder name during registration.
+    var pendingRegistrationName: String?
+
     let firebaseConfigured: Bool
     let authService: AuthenticationService
     let userService: FirestoreUserService
@@ -96,7 +100,7 @@ final class AppEnvironment: ObservableObject {
     }
 
     func repairMissingProfile(for user: AuthenticatedUser) async {
-        guard let name = registrationName() else { return }
+        guard let name = resolvedRegistrationName() else { return }
         let profile = UserProfile(
             id: user.id,
             fullName: name,
@@ -108,6 +112,9 @@ final class AppEnvironment: ObservableObject {
         )
         do {
             try await userService.createProfile(profile)
+            if pendingRegistrationName != nil {
+                pendingRegistrationName = nil
+            }
         } catch {
             profileError = error.localizedDescription
         }
@@ -115,18 +122,23 @@ final class AppEnvironment: ObservableObject {
 
     func replaceGeneratedNameIfNeeded(_ profile: UserProfile) async {
         guard UserProfile.isGeneratedName(profile.fullName) else { return }
-        guard let name = registrationName() else { return }
+        guard let name = resolvedRegistrationName() else { return }
         do {
             try await userService.updateProfile(userId: profile.id, fullName: name, uploadedImageURL: nil)
+            pendingRegistrationName = nil
         } catch {
             profileError = error.localizedDescription
         }
     }
 
-    private func registrationName() -> String? {
-        let name = authService.currentUser()?.displayName?.trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
-        guard name.count > 1, !UserProfile.isGeneratedName(name) else { return nil }
-        return name
+    private func resolvedRegistrationName() -> String? {
+        let pending = pendingRegistrationName?.trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
+        if pending.count > 1, !UserProfile.isGeneratedName(pending) {
+            return pending
+        }
+        let authName = authService.currentUser()?.displayName?.trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
+        guard authName.count > 1, !UserProfile.isGeneratedName(authName) else { return nil }
+        return authName
     }
 
     func signOut() {

@@ -10,8 +10,14 @@ struct AuthenticationFlowView: View {
     @StateObject private var viewModel: AuthenticationViewModel
     @State private var mode: AuthMode = .login
 
-    init(authService: AuthenticationService, userService: FirestoreUserService) {
-        _viewModel = StateObject(wrappedValue: AuthenticationViewModel(authService: authService, userService: userService))
+    init(environment: AppEnvironment) {
+        _viewModel = StateObject(
+            wrappedValue: AuthenticationViewModel(
+                authService: environment.authService,
+                userService: environment.userService,
+                environment: environment
+            )
+        )
     }
 
     var body: some View {

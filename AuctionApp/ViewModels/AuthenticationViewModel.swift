@@ -18,10 +18,12 @@ final class AuthenticationViewModel: ObservableObject {
 
     private let authService: AuthenticationService
     private let userService: FirestoreUserService
+    private weak var environment: AppEnvironment?
 
-    init(authService: AuthenticationService, userService: FirestoreUserService) {
+    init(authService: AuthenticationService, userService: FirestoreUserService, environment: AppEnvironment? = nil) {
         self.authService = authService
         self.userService = userService
+        self.environment = environment
     }
 
     func login() async {
@@ -58,6 +60,9 @@ final class AuthenticationViewModel: ObservableObject {
         do {
             let trimmedEmail = email.trimmingCharacters(in: .whitespacesAndNewlines)
             let trimmedName = fullName.trimmingCharacters(in: .whitespacesAndNewlines)
+            // Publish the typed name before Auth signs the user in so the
+            // profile listener cannot invent "Auction member" first.
+            environment?.pendingRegistrationName = trimmedName
             let user = try await authService.register(fullName: trimmedName, email: trimmedEmail, password: password)
             let profile = UserProfile(
                 id: user.id,
@@ -69,8 +74,14 @@ final class AuthenticationViewModel: ObservableObject {
                 bidAuctionIds: []
             )
             try await userService.createProfile(profile)
+            environment?.pendingRegistrationName = nil
+            if var live = environment?.profile, live.id == user.id {
+                live.fullName = trimmedName
+                environment?.profile = live
+            }
             successMessage = "Account created."
         } catch {
+            environment?.pendingRegistrationName = nil
             errorMessage = error.localizedDescription
         }
     }
