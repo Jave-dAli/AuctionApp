@@ -256,7 +256,7 @@ final class FirestoreAuctionService {
         let nsError = error as NSError
         let permissionDenied = FirestoreErrorCode.permissionDenied.rawValue
         if nsError.domain == FirestoreErrorDomain && nsError.code == permissionDenied {
-            return AppError.permissionDenied("Firestore refused this request. Publish Firebase/firestore.rules in the Firebase console for auction-app-93548, then pull to refresh.")
+            return AppError.permissionDenied("Unable to load auctions right now. Please try again.")
         }
         return error
     }

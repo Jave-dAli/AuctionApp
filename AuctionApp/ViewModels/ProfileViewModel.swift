@@ -80,7 +80,7 @@ final class ProfileViewModel: ObservableObject {
                         self?.uploadProgress = fraction
                     }
                     guard url.scheme == "https" else {
-                        errorMessage = "The upload did not return a secure URL, so the profile photo link was not saved."
+                        errorMessage = "The photo could not be uploaded. Try another image."
                         return
                     }
                     remoteURL = url.absoluteString
@@ -100,11 +100,7 @@ final class ProfileViewModel: ObservableObject {
         }
         do {
             try await userService.updateProfile(userId: userId, fullName: name, uploadedImageURL: remoteURL)
-            if image != nil && remoteURL == nil {
-                successMessage = "Profile name saved. The photo is on this device only because cloud upload is not configured."
-            } else {
-                successMessage = "Profile updated."
-            }
+            successMessage = "Profile updated."
         } catch {
             errorMessage = error.localizedDescription
         }

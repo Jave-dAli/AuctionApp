@@ -63,9 +63,9 @@ struct DemoModeView: View {
                 Text("AuctionApp")
                     .font(.system(.largeTitle, design: .serif))
                     .foregroundColor(AppTheme.ink)
-                NoticeBanner(text: "Firebase is not configured, so sign-in, auctions, and bids are unavailable. Catalog browsing still works and does not pretend to be a live auction.")
+                NoticeBanner(text: "Sign-in is unavailable in this build. You can still browse products.")
                     .accessibilityIdentifier("demo.banner")
-                NavigationLink("Browse the product catalog") {
+                NavigationLink("Browse products") {
                     ExploreView(service: ProductAPIService())
                 }
                 .font(.headline)

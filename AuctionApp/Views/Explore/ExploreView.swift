@@ -19,8 +19,7 @@ struct ExploreView: View {
         NavigationStack {
             ScrollView {
                 VStack(alignment: .leading, spacing: 16) {
-                    NoticeBanner(text: "These products come from the DummyJSON catalog. They are not live auctions.")
-                    SearchBarView(text: $viewModel.query, prompt: "Search catalog products")
+                    SearchBarView(text: $viewModel.query, prompt: "Search products")
                     ScrollView(.horizontal, showsIndicators: false) {
                         HStack(spacing: 8) {
                             ForEach(viewModel.categories, id: \.self) { category in
@@ -57,7 +56,7 @@ struct ExploreView: View {
                 if let product = viewModel.products.first(where: { $0.id == id }) {
                     ProductDetailView(product: product)
                 } else {
-                    EmptyStateView(title: "Product unavailable", message: "It is no longer in the loaded catalog.", symbol: "questionmark")
+                    EmptyStateView(title: "Product unavailable", message: "This product could not be found.", symbol: "questionmark")
                 }
             }
             .task {
@@ -91,7 +90,7 @@ struct ProductDetailView: View {
                 Text(product.title)
                     .font(.system(.title2, design: .serif))
                     .foregroundColor(AppTheme.ink)
-                Text("Catalog price \(Money.string(product.price))")
+                Text(Money.string(product.price))
                     .font(.headline)
                 if let brand = product.brand, !brand.isEmpty {
                     Text(brand)
@@ -101,15 +100,14 @@ struct ProductDetailView: View {
                 Text(product.description)
                     .font(.body)
                     .foregroundColor(AppTheme.ink)
-                NoticeBanner(text: "This is inspiration from an external catalog, not a listing you can bid on.")
                 if environment.firebaseConfigured && environment.userID != nil {
-                    PrimaryButton(title: "Use as auction inspiration") {
+                    PrimaryButton(title: "Start an auction from this") {
                         environment.sellPrefill = SellPrefill(
                             title: product.title,
                             details: product.description,
                             category: AuctionCategory.fromCatalogCategory(product.category),
                             suggestedPrice: product.price,
-                            note: "Text was copied from the DummyJSON catalog. Add your own photos. This did not create a live auction."
+                            note: "Details were filled in for you. Add your own photos before you publish."
                         )
                         environment.selectedTab = .sell
                     }

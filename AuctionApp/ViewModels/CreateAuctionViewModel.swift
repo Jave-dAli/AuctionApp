@@ -29,7 +29,7 @@ final class CreateAuctionViewModel: ObservableObject {
     init(auctionService: FirestoreAuctionService, imageStorage: ImageStorageService) {
         self.auctionService = auctionService
         self.imageStorage = imageStorage
-        storageNotice = imageStorage.isConfigured ? nil : imageStorage.statusMessage
+        storageNotice = nil
     }
 
     func apply(_ prefill: SellPrefill?) {
@@ -103,7 +103,7 @@ final class CreateAuctionViewModel: ObservableObject {
                             self?.uploadProgress = overall
                         }
                         guard url.scheme == "https" else {
-                            errorMessage = "The storage provider did not return a secure image URL. Nothing was saved as a photo link."
+                            errorMessage = "The photo could not be uploaded. Try another image."
                             return false
                         }
                         remoteURLs.append(url.absoluteString)
@@ -149,12 +149,10 @@ final class CreateAuctionViewModel: ObservableObject {
         )
         do {
             try await auctionService.createAuction(auction)
-            if localOnly {
-                successMessage = "Auction listed. Photos stay on this device because cloud upload is not configured. No image URL was stored."
-            } else if remoteURLs.isEmpty {
-                successMessage = "Auction listed."
+            if remoteURLs.isEmpty {
+                successMessage = "Your auction is live."
             } else {
-                successMessage = "Auction listed and \(remoteURLs.count) photo\(remoteURLs.count == 1 ? "" : "s") uploaded."
+                successMessage = "Your auction is live with \(remoteURLs.count) photo\(remoteURLs.count == 1 ? "" : "s")."
             }
             clearForm()
             return true

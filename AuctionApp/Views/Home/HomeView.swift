@@ -21,7 +21,7 @@ struct HomeView: View {
                         Text(greeting)
                             .font(.system(.title2, design: .serif))
                             .foregroundColor(AppTheme.ink)
-                        Text("Live listings from Firestore. Catalog products stay in Explore.")
+                        Text("See what is live and ending soon.")
                             .font(.subheadline)
                             .foregroundColor(AppTheme.muted)
                     }

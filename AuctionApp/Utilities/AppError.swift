@@ -27,7 +27,7 @@ enum AppError: LocalizedError, Equatable {
         case .firebaseNotConfigured:
             return "Firebase is not configured. Add GoogleService-Info.plist and restart the app."
         case .storageNotConfigured:
-            return "Cloud image upload is not configured. The photo stays on this device and no remote URL was saved."
+            return "The photo was saved on this device."
         case .cameraUnavailable:
             return "This device does not have a camera. Choose a photo from the library or use a sample photo."
         case .invalidImage:

@@ -24,7 +24,6 @@ struct ProfileView: View {
                         NoticeBanner(text: error, isError: true)
                     }
                     activity
-                    NoticeBanner(text: environment.imageStorage.statusMessage)
                     SecondaryButton(title: "Edit profile") { showEditor = true }
                     Button("Log out") { confirmLogout = true }
                         .font(.headline)

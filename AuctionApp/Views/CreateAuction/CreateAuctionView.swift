@@ -19,14 +19,11 @@ struct CreateAuctionView: View {
         NavigationStack {
             ScrollView {
                 VStack(alignment: .leading, spacing: 16) {
-                    Text("List a timed auction. It is stored in Firestore and appears on Home for other signed-in members.")
+                    Text("Describe your item, set a starting price, and choose when bidding ends.")
                         .font(.subheadline)
                         .foregroundColor(AppTheme.muted)
                     if let note = viewModel.inspirationNote {
                         NoticeBanner(text: note)
-                    }
-                    if let notice = viewModel.storageNotice {
-                        NoticeBanner(text: notice)
                     }
                     labeledField("Title", text: $viewModel.title)
                     VStack(alignment: .leading, spacing: 6) {
